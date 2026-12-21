@@ -1,0 +1,9 @@
+# Mounting plate, 120 x 80 x 12 mm; center bore and four mounting holes
+units("mm")
+plate = box(120,80,12)
+  | bevel(vertical,8,segs=8)
+  | cut(cyl(16,20,segs=96))
+  | cut(cyl(5,20,segs=64),at=[(-43,-25,0),(-43,25,0),(43,-25,0),(43,25,0)])
+  | mat("machined aluminum",color=(0.65,0.70,0.76),metallic=0.8,roughness=0.35)
+section(plate,0)
+features(plate)

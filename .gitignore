@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+*.y4m
+*.log
+__pycache__/
+*.pyc

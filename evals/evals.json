@@ -1,0 +1,1 @@
+{"skill_name":"3d-creation","evals":[{"id":1,"prompt":"给我一个80×50×6 mm圆角安装板，8 mm中心通孔和4个直径5 mm安装孔（中心距60×30 mm），输出可编辑3D模型、STEP和预览，把尺寸及孔验证写进说明。","expected_output":"源脚本、GLB、STEP、PNG及可核验尺寸与几何报告","files":[]},{"id":2,"prompt":"给一款深蓝色金属圆柱桌面音箱做3秒产品视频预演，镜头由正面低位升起并侧移，展示顶面控制区，输出720×404的24fps MP4、首尾参考图和后续可编辑三维素材。","expected_output":"源脚本、GLB或blend、72帧MP4、首尾参考图及视频验证说明","files":[]}]}

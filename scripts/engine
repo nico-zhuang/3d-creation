@@ -1,0 +1,20 @@
+#!/bin/sh
+# Thin on-demand dispatcher. No global MCP, network install, or silent fallback.
+set -eu
+root=${THREE_D_CREATION_HOME:-"$HOME/.local/share/3d-creation"}
+case "${1:-}" in
+  sculta) shift; bin="$root/sculta/node_modules/.bin/sculta";;
+  bob) shift; bin="$root/bin/bob";;
+  blender) shift; bin=${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender};;
+  doctor)
+    for name in sculta bob blender; do
+      printf '%s: ' "$name"
+      if [ "$name" = blender ]; then "$0" "$name" --version | awk 'NR==1'; else "$0" "$name" version || true; fi
+    done
+    printf 'ffmpeg: '; command -v ffmpeg || true
+    printf 'ffprobe: '; command -v ffprobe || true
+    exit 0;;
+  *) printf 'usage: %s {doctor|sculta|bob|blender} [args...]\n' "$0" >&2; exit 2;;
+esac
+[ -x "$bin" ] || { printf 'Engine not available: %s\nSee references/runtime.md; do not install silently.\n' "$bin" >&2; exit 127; }
+exec "$bin" "$@"

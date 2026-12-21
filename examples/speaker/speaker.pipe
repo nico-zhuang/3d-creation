@@ -1,0 +1,27 @@
+# Navy desktop speaker, metres, original editable geometry
+phase_override = -1
+r = 0.064
+height = 0.146
+base = cyl(r,0.013,z0=0.002,segs=96) | bevel(bottom_rim,0.002,segs=3) | smooth(35) | mat("navy aluminum",color="#123d65",metallic=0.82,roughness=0.28)
+foot = cyl(0.054,0.003,z0=0,segs=80) | mat("rubber",color="#111820")
+body = cyl(0.063,0.115,z0=0.015,segs=96) | smooth(35) | mat("dark navy metallic mesh",color="#13334d",metallic=0.57,roughness=0.44)
+# Fine black ribs evoke acoustic grille, repeated independent elements by design.
+grille = cyl(0.00095,0.106,segs=8,at=[(0.0628*cos(radians(i*6)),0.0628*sin(radians(i*6)),0.073) for i in range(60)]) | mat("grille",color="#071522",metallic=0.3,roughness=0.55)
+shoulder = cyl(r,0.014,z0=0.130,segs=96) | bevel(top_rim,0.003,segs=4) | smooth(35) | mat("navy aluminum",color="#123d65",metallic=0.82,roughness=0.28)
+control_deck = cyl(0.055,0.002,z0=0.144,segs=96) | smooth(35) | mat("control deck",color="#14283a",metallic=0.4,roughness=0.35)
+knob = cyl(0.017,0.005,z0=0.146,segs=64,at=(0,0.008,0)) | bevel(top_rim,0.001,segs=3) | smooth(35) | mat("blue anodized control knob",color="#315d82",metallic=0.83,roughness=0.24)
+button_l = cyl(0.007,0.002,z0=0.146,segs=32,at=(-0.030,-0.017,0)) | mat("button",color="#738a9b",metallic=0.6,roughness=0.34)
+button_r = cyl(0.007,0.002,z0=0.146,segs=32,at=(0.030,-0.017,0)) | mat("button",color="#738a9b",metallic=0.6,roughness=0.34)
+minus_mark = box(0.007,0.0013,0.0005,z0=0.148,at=(-0.030,-0.017,0)) | mat("dark glyph",color="#102333")
+plus_mark = box(0.007,0.0013,0.0005,z0=0.148,at=(0.030,-0.017,0)) | add(box(0.0013,0.007,0.0005,z0=0.148),at=(0.030,-0.017,0)) | mat("dark glyph",color="#102333")
+status = cyl(0.002,0.001,z0=0.146,segs=24,at=(0,-0.035,0)) | mat("status",color="#7ad7ff",emissive=(0.1,0.55,0.9),emission=1.5)
+world(color="#32495f",strength=0.65)
+ground(color="#26364a",roughness=0.38)
+light("area",at=(-0.32,-0.37,0.43),look=(0,0,0.08),size=(0.26,0.41),power=13,color="#e3eeff")
+light("area",at=(0.35,0.10,0.35),look=(0,0,0.09),size=(0.12,0.36),power=18,color="#9ecbff")
+light("area",at=(0.08,-0.32,0.25),look=(0,0,0.10),size=0.18,power=4,color="#ffffff")
+u = ease(clamp((phase_override if phase_override>=0 else t/(71/24)),0,1))
+a = radians(0+52*u)
+# Camera rises from speaker grille level into a high oblique angle; moves to right along arc.
+camera((0.385*sin(a),-0.385*cos(a),0.055+0.32*u),(0,0,0.078+0.012*u),fov=34)
+render(size=(720,404),spp=4,bounces=3,denoise=true,tonemap="agx")
