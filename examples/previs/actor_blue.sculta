@@ -1,0 +1,2 @@
+units("m")
+actor_blue = cyl(0.25,1.25,segs=12,z0=0.05) | add(sphere(0.27,segs=12),at=(0,0,1.52)) | mat("actor_blue",color=(0.25,0.44,0.75),roughness=0.85) | move(-0.6,11.5,0)

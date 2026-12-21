@@ -1,0 +1,9 @@
+# Minimal white-model previs: clay boxes + coloured capsule actors, one sun, one moving camera.
+env = load("objs/env.obj") | smooth(35) | mat("clay", color="#cfcdc7", roughness=0.9)
+red = load("objs/actor_red.obj") | smooth(35) | mat("actor_red", color="#cc523f", roughness=0.85)
+blue = load("objs/actor_blue.obj") | smooth(35) | mat("actor_blue", color="#3f6fbf", roughness=0.85)
+world(color="#e8eef5", strength=0.55)
+light("sun", dir=(0.45, 0.55, -0.72), power=5, color="#fff3e2")
+e = ease(clamp(t/3, 0, 1))
+camera((0.8, -9 + 9*e, 1.6), (0, 6 + 3*e, 1.9), fov=40)
+render(size=(960,540), spp=8, bounces=3, denoise=true, exposure=-0.9, ground=false)
